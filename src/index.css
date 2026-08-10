@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-paper text-ink font-sans;
+    position: relative;
+    min-height: 100vh;
+    background: radial-gradient(ellipse 120% 80% at 50% -10%, #131A2C 0%, #0A0E16 55%, #060810 100%);
+  }
+  ::selection {
+    @apply bg-brand/30 text-white;
+  }
+  *:focus-visible {
+    outline: 2px solid #2FE0B8;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Aurora background — fixed, behind everything, ignored by layout */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+}
+.aurora-blob.a1 {
+  top: -10%;
+  left: -8%;
+  width: 46vw;
+  height: 46vw;
+  background: radial-gradient(circle, rgba(47,224,184,0.5), transparent 70%);
+  animation: aurora1 22s ease-in-out infinite;
+}
+.aurora-blob.a2 {
+  bottom: -15%;
+  right: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(95,199,240,0.35), transparent 70%);
+  animation: aurora2 26s ease-in-out infinite;
+}
+.aurora-blob.a3 {
+  top: 30%;
+  right: 18%;
+  width: 30vw;
+  height: 30vw;
+  background: radial-gradient(circle, rgba(156,140,255,0.28), transparent 70%);
+  animation: aurora3 30s ease-in-out infinite;
+}
+.aurora-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+@layer components {
+  .card {
+    @apply bg-surface border border-line rounded-xl2 shadow-card backdrop-blur-xl transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:border-white/20 hover:shadow-glowBrand hover:-translate-y-0.5;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand to-brand-dark px-4 py-2 text-sm font-semibold text-[#04231C] shadow-glowBrand transition-all duration-200 hover:brightness-110 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none disabled:shadow-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-xl border border-line bg-surface2 px-4 py-2 text-sm font-semibold text-ink backdrop-blur-md transition-all duration-200 hover:bg-white/10 hover:border-white/25 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-ink-soft transition-colors duration-200 hover:bg-white/10 hover:text-ink;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white/[0.04] px-3 py-2 text-sm text-ink placeholder:text-ink-faint focus:border-brand/60 focus:bg-white/[0.06] focus:shadow-glowBrand outline-none transition-all duration-200;
+  }
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-wide text-ink-faint mb-1.5;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-brand;
+  }
+  .glass-pill {
+    @apply rounded-full border border-line bg-white/[0.05] backdrop-blur-md;
+  }
+}
+
+/* thin, dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.14);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.22);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.page-enter {
+  animation: pageIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes staggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.stagger-item {
+  animation: staggerIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, currentColor 0%, rgba(255,255,255,0.9) 50%, currentColor 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
